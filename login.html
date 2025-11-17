@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <link rel="stylesheet" href="stylee.css">
+</head>
+<body>
+    <table class="login-table">
+        <tr>
+            <td colspan="4">
+                <form class="login-form" action="login.php" method="post">
+                    <h1>LOGIN</h1>
+
+                    <div>
+                        <label for="login"><b>Email:</b></label>
+                        <input type="text" id="login" name="login" required>
+                    </div>
+
+                    <div>
+                        <label for="password"><b>Password:</b></label>
+                        <input type="password" id="password" name="password" required>
+                        <button type="button" class="toggle-btn" onclick="togglePassword()">Show</button>
+                    </div>
+
+                    <div>
+                        <input type="submit" value="Submit">
+                        <input type="reset" value="Reset">
+                    </div>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <div class="message"></div>
+
+    <script>
+        const passwordInput = document.getElementById('password');
+        const messageDiv = document.querySelector('.message');
+
+        function togglePassword() {
+            const btn = event.target;
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                btn.textContent = 'Hide';
+            } else {
+                passwordInput.type = 'password';
+                btn.textContent = 'Show';
+            }
+        }
+
+        function showMessage(message, color) {
+            messageDiv.innerHTML = message;
+            messageDiv.style.color = color;
+        }
+    </script>
+</body>
+</html>
